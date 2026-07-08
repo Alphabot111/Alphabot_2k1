@@ -26,6 +26,11 @@ const io = new Server(server);
 const PORT = process.env.PORT || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
+// Trust Railway's proxy so Express (and express-rate-limit) can read the
+// real client IP from the X-Forwarded-For header without throwing a
+// ValidationError.
+app.set('trust proxy', 1);
+
 // ---------- Security & performance middleware ----------
 app.use(
   helmet({
