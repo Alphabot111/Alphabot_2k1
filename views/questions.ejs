@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="questions-body">
+  <%- include('partials/floating-hearts') %>
+
+  <div class="questions-wrapper">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label"><span id="progressText">Question 1 of <%= questions.length %></span></div>
+
+    <div class="glass-card question-card" id="questionCard">
+      <div class="question-section-badge" id="sectionBadge"></div>
+      <h2 class="question-text" id="questionText"></h2>
+
+      <div id="answerArea"></div>
+
+      <div class="question-nav">
+        <button type="button" class="btn btn-ghost" id="prevBtn">← Back</button>
+        <span class="autosave-status" id="autosaveStatus"></span>
+        <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <% if (editMode) { %>
+      <p class="edit-mode-note">✏️ You're editing your previous answers. Changes save automatically.</p>
+    <% } %>
+  </div>
+
+  <script>
+    window.__QUESTIONS__ = <%- JSON.stringify(questions) %>;
+    window.__ANSWERS__ = <%- JSON.stringify(answers) %>;
+    window.__EDIT_MODE__ = <%= editMode ? 'true' : 'false' %>;
+  </script>
+  <script src="/js/main.js"></script>
+  <script src="/js/questions.js"></script>
+</body>
+</html>

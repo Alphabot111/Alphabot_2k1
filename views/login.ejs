@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="auth-body">
+  <%- include('partials/floating-hearts') %>
+
+  <div class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">💌</div>
+        <h1>For You</h1>
+        <p class="auth-subtitle">A little corner of the internet, made just for us.</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST" class="auth-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required maxlength="30" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required minlength="8" />
+
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+
+      <p class="auth-footer">First time here? <a href="/register">Create an account</a></p>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('../partials/floating-hearts') %>
+  <%- include('../partials/nav', { active: 'admin' }) %>
+
+  <main class="page-container">
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="stat-grid">
+      <div class="glass-card stat-card">
+        <div class="stat-value"><%= userCount %> / 2</div>
+        <div class="stat-label">Registered Users</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value"><%= messageCount %></div>
+        <div class="stat-label">Messages Exchanged</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value"><%= answerCount %></div>
+        <div class="stat-label">Answers Recorded</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value"><%= otherUser ? (otherUser.questions_completed ? 'Yes' : 'No') : '—' %></div>
+        <div class="stat-label">Questionnaire Complete</div>
+      </div>
+    </div>
+
+    <div class="admin-link-grid">
+      <a href="/admin/users" class="glass-card admin-link-card">
+        <span class="admin-link-icon">👥</span>
+        <span>View Users</span>
+      </a>
+      <a href="/admin/answers" class="glass-card admin-link-card">
+        <span class="admin-link-icon">📝</span>
+        <span>View Answers</span>
+      </a>
+      <a href="/admin/chat" class="glass-card admin-link-card">
+        <span class="admin-link-icon">💬</span>
+        <span>Chat History</span>
+      </a>
+      <a href="/admin/logins" class="glass-card admin-link-card">
+        <span class="admin-link-icon">🔐</span>
+        <span>Login History</span>
+      </a>
+    </div>
+
+    <div class="glass-card table-card">
+      <h2 class="section-heading">Recent Logins</h2>
+      <table class="data-table">
+        <thead><tr><th>User</th><th>IP</th><th>When</th></tr></thead>
+        <tbody>
+          <% recentLogins.forEach(function(l) { %>
+            <tr>
+              <td><%= l.username %></td>
+              <td><%= l.ip_address %></td>
+              <td><%= new Date(l.created_at + 'Z').toLocaleString() %></td>
+            </tr>
+          <% }); %>
+          <% if (recentLogins.length === 0) { %>
+            <tr><td colspan="3" class="muted">No logins yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

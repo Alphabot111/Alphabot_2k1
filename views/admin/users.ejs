@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('../partials/floating-hearts') %>
+  <%- include('../partials/nav', { active: 'admin' }) %>
+
+  <main class="page-container">
+    <h1 class="page-title">Registered Users</h1>
+
+    <div class="glass-card table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Questionnaire</th><th>Joined</th><th>Last Login</th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.username %></td>
+              <td><span class="badge badge-<%= u.role %>"><%= u.role %></span></td>
+              <td><%= u.role === 'admin' ? '—' : (u.questions_completed ? '✅ Complete' : '⏳ Pending') %></td>
+              <td><%= new Date(u.created_at + 'Z').toLocaleDateString() %></td>
+              <td><%= u.last_login ? new Date(u.last_login + 'Z').toLocaleString() : 'Never' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

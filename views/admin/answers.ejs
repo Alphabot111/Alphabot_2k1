@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('../partials/floating-hearts') %>
+  <%- include('../partials/nav', { active: 'admin' }) %>
+
+  <main class="page-container">
+    <h1 class="page-title">
+      <%= targetUser ? targetUser.username + "'s Answers" : 'Answers' %>
+    </h1>
+
+    <% if (!targetUser) { %>
+      <div class="glass-card empty-state">
+        <p>No non-admin user has registered yet.</p>
+      </div>
+    <% } else if (answers.length === 0) { %>
+      <div class="glass-card empty-state">
+        <p>They haven't completed the questionnaire yet.</p>
+      </div>
+    <% } else { %>
+      <% let currentSection = null; %>
+      <% answers.forEach(function(a) { %>
+        <% if (a.section !== currentSection) { currentSection = a.section; %>
+          <h2 class="section-heading answers-section-heading"><%= currentSection %></h2>
+        <% } %>
+        <div class="glass-card answer-card" data-answer-id="<%= a.id %>">
+          <div class="answer-question"><%= a.question_text %></div>
+          <div class="answer-text"><%= a.answer_text || '—' %></div>
+          <button type="button" class="btn btn-danger-ghost delete-answer-btn" data-id="<%= a.id %>">Delete</button>
+        </div>
+      <% }); %>
+    <% } %>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

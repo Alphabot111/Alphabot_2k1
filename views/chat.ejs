@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('partials/floating-hearts') %>
+  <%- include('partials/nav', { active: 'chat' }) %>
+
+  <main class="chat-page">
+    <% if (!otherUser) { %>
+      <div class="glass-card empty-state">
+        <p>Waiting for the second person to join...</p>
+        <p class="muted">Once they register, your private chat will appear here.</p>
+      </div>
+    <% } else { %>
+      <div class="glass-card chat-shell">
+        <header class="chat-header">
+          <div class="chat-header-user">
+            <div class="avatar-circle">
+              <% if (otherUser.avatar) { %>
+                <img src="<%= otherUser.avatar %>" alt="<%= otherUser.username %>" />
+              <% } else { %>
+                <span><%= otherUser.username.charAt(0).toUpperCase() %></span>
+              <% } %>
+            </div>
+            <div>
+              <div class="chat-header-name"><%= otherUser.username %></div>
+              <div class="chat-header-status" id="presenceStatus">offline</div>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button type="button" class="icon-btn" id="searchToggle" title="Search messages" aria-label="Search messages">🔍</button>
+          </div>
+        </header>
+
+        <div class="chat-search-bar" id="chatSearchBar" hidden>
+          <input type="text" id="chatSearchInput" placeholder="Search messages..." autocomplete="off" />
+          <button type="button" id="chatSearchClose" class="icon-btn" aria-label="Close search">✕</button>
+        </div>
+        <div id="chatSearchResults" class="chat-search-results" hidden></div>
+
+        <div class="chat-messages" id="chatMessages" data-current-user-id="<%= currentUser.id %>" data-other-user-id="<%= otherUser.id %>">
+          <% messages.forEach(function(m) { %>
+            <div class="msg-row <%= m.sender_id === currentUser.id ? 'msg-mine' : 'msg-theirs' %>" data-message-id="<%= m.id %>">
+              <div class="msg-bubble">
+                <% if (m.image_path) { %>
+                  <img class="msg-image" src="<%= m.image_path %>" alt="Shared image" />
+                <% } %>
+                <% if (m.content) { %>
+                  <div class="msg-text"><%= m.content %></div>
+                <% } %>
+                <div class="msg-meta">
+                  <span class="msg-time"><%= new Date(m.created_at + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) %></span>
+                  <% if (m.sender_id === currentUser.id) { %>
+                    <span class="msg-status" data-status="<%= m.read_status ? 'read' : (m.delivered ? 'delivered' : 'sent') %>">
+                      <%= m.read_status ? '✓✓' : (m.delivered ? '✓✓' : '✓') %>
+                    </span>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator" hidden>
+          <span><%= otherUser.username %> is typing</span>
+          <span class="typing-dots"><i></i><i></i><i></i></span>
+        </div>
+
+        <form class="chat-input-bar" id="chatForm" autocomplete="off">
+          <button type="button" class="icon-btn" id="emojiToggle" aria-label="Emoji picker">😊</button>
+          <div class="emoji-picker" id="emojiPicker" hidden></div>
+
+          <label class="icon-btn image-upload-label" for="imageInput" aria-label="Attach image">📷</label>
+          <input type="file" id="imageInput" accept="image/*" hidden />
+
+          <input type="text" id="messageInput" placeholder="Type a message..." maxlength="4000" />
+          <button type="submit" class="btn btn-primary send-btn" id="sendBtn">Send</button>
+        </form>
+      </div>
+    <% } %>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    window.__CURRENT_USER__ = { id: <%= currentUser.id %>, username: <%- JSON.stringify(currentUser.username) %> };
+    <% if (otherUser) { %>
+    window.__OTHER_USER__ = { id: <%= otherUser.id %>, username: <%- JSON.stringify(otherUser.username) %> };
+    <% } %>
+  </script>
+  <script src="/js/main.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

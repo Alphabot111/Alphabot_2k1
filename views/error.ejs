@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="auth-body">
+  <%- include('partials/floating-hearts') %>
+  <div class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">💔</div>
+        <h1><%= title %></h1>
+        <p class="auth-subtitle"><%= message %></p>
+      </div>
+      <a href="<%= currentUser ? (currentUser.role === 'admin' ? '/dashboard' : '/chat') : '/login' %>" class="btn btn-primary" style="display:block;text-align:center;">
+        Take Me Back
+      </a>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+</body>
+</html>

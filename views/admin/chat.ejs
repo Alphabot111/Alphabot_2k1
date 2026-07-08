@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('../partials/floating-hearts') %>
+  <%- include('../partials/nav', { active: 'admin' }) %>
+
+  <main class="page-container">
+    <h1 class="page-title">Chat History</h1>
+
+    <div class="glass-card chat-shell admin-chat-shell">
+      <div class="chat-messages" id="chatMessages">
+        <% messages.forEach(function(m) { %>
+          <div class="msg-row <%= m.sender_id === currentUser.id ? 'msg-mine' : 'msg-theirs' %>" data-message-id="<%= m.id %>">
+            <div class="msg-bubble">
+              <div class="admin-msg-sender"><%= m.sender_username %></div>
+              <% if (m.image_path) { %>
+                <img class="msg-image" src="<%= m.image_path %>" alt="Shared image" />
+              <% } %>
+              <% if (m.content) { %>
+                <div class="msg-text"><%= m.content %></div>
+              <% } %>
+              <div class="msg-meta">
+                <span class="msg-time"><%= new Date(m.created_at + 'Z').toLocaleString() %></span>
+                <button type="button" class="admin-delete-msg" data-id="<%= m.id %>" title="Delete message">🗑</button>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+        <% if (messages.length === 0) { %>
+          <p class="muted" style="text-align:center;padding:2rem;">No messages yet.</p>
+        <% } %>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

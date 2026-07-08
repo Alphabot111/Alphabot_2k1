@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('partials/floating-hearts') %>
+  <%- include('partials/nav', { active: 'settings' }) %>
+
+  <main class="page-container">
+    <div class="glass-card form-card">
+      <h1>Settings</h1>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <h2 class="section-heading">Appearance</h2>
+      <div class="settings-row">
+        <span>Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="darkModeSwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <h2 class="section-heading">Change Password</h2>
+      <form action="/settings/password" method="POST" class="auth-form">
+        <label for="currentPassword">Current Password</label>
+        <input type="password" id="currentPassword" name="currentPassword" required autocomplete="current-password" />
+
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword" name="newPassword" required minlength="8" autocomplete="new-password" />
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8" autocomplete="new-password" />
+
+        <button type="submit" class="btn btn-primary">Update Password</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

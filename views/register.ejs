@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="auth-body">
+  <%- include('partials/floating-hearts') %>
+
+  <div class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">💌</div>
+        <h1>For You</h1>
+        <p class="auth-subtitle">This little world only has room for two.</p>
+      </div>
+
+      <% if (closed) { %>
+        <div class="alert alert-error">
+          Registration is closed. Only two accounts may ever exist here.
+        </div>
+        <p class="auth-footer"><a href="/login">Back to login</a></p>
+      <% } else { %>
+        <% if (error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form action="/register" method="POST" class="auth-form">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required minlength="2" maxlength="30" autocomplete="username" />
+          <p class="muted small" style="margin-top:-0.2rem;">If you're the very first person to sign up, use "Linus".</p>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password" />
+
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8" autocomplete="new-password" />
+
+          <label for="inviteCode">Invitation Code</label>
+          <input type="text" id="inviteCode" name="inviteCode" required autocomplete="off" />
+
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <p class="auth-footer">Already have an account? <a href="/login">Log in</a></p>
+      <% } %>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

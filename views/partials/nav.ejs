@@ -1,0 +1,22 @@
+<nav class="app-nav">
+  <a href="<%= currentUser.role === 'admin' ? '/dashboard' : '/chat' %>" class="brand">For You <span class="heart">❤️</span></a>
+
+  <div class="nav-links">
+    <% if (currentUser.role === 'admin') { %>
+      <a href="/admin" class="<%= typeof active !== 'undefined' && active === 'admin' ? 'active' : '' %>">Dashboard</a>
+    <% } %>
+    <a href="/chat" class="<%= typeof active !== 'undefined' && active === 'chat' ? 'active' : '' %>">Chat</a>
+    <a href="/profile" class="<%= typeof active !== 'undefined' && active === 'profile' ? 'active' : '' %>">Profile</a>
+    <a href="/settings" class="<%= typeof active !== 'undefined' && active === 'settings' ? 'active' : '' %>">Settings</a>
+  </div>
+
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" title="Toggle dark / light mode" aria-label="Toggle theme">
+      <span class="theme-icon-dark">🌙</span>
+      <span class="theme-icon-light">☀️</span>
+    </button>
+    <form action="/logout" method="POST" class="logout-form">
+      <button type="submit" class="icon-btn" title="Logout" aria-label="Logout">⎋</button>
+    </form>
+  </div>
+</nav>

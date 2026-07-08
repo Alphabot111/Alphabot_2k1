@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('../partials/floating-hearts') %>
+  <%- include('../partials/nav', { active: 'admin' }) %>
+
+  <main class="page-container">
+    <h1 class="page-title">Login History</h1>
+
+    <div class="glass-card table-card">
+      <table class="data-table">
+        <thead><tr><th>User</th><th>IP Address</th><th>User Agent</th><th>When</th></tr></thead>
+        <tbody>
+          <% logins.forEach(function(l) { %>
+            <tr>
+              <td><%= l.username %></td>
+              <td><%= l.ip_address %></td>
+              <td class="ua-cell"><%= l.user_agent %></td>
+              <td><%= new Date(l.created_at + 'Z').toLocaleString() %></td>
+            </tr>
+          <% }); %>
+          <% if (logins.length === 0) { %>
+            <tr><td colspan="4" class="muted">No logins recorded yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

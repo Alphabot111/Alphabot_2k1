@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="app-body">
+  <%- include('partials/floating-hearts') %>
+  <%- include('partials/nav', { active: 'profile' }) %>
+
+  <main class="page-container">
+    <div class="glass-card form-card">
+      <h1>My Profile</h1>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <div class="avatar-upload-row">
+        <div class="avatar-circle avatar-large" id="avatarPreview">
+          <% if (currentUser.avatar) { %>
+            <img src="<%= currentUser.avatar %>" alt="Your avatar" />
+          <% } else { %>
+            <span><%= currentUser.username.charAt(0).toUpperCase() %></span>
+          <% } %>
+        </div>
+        <div>
+          <label for="avatarInput" class="btn btn-ghost">Change Photo</label>
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+          <p class="muted small">JPEG, PNG, GIF or WebP · Max 8MB</p>
+        </div>
+      </div>
+
+      <form action="/profile/update" method="POST" class="auth-form">
+        <label for="username">Display Name</label>
+        <input type="text" id="username" name="username" value="<%= currentUser.username %>" minlength="2" maxlength="30" required />
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+
+      <% if (currentUser.role === 'user') { %>
+        <div class="profile-divider"></div>
+        <h2 class="section-heading">Your Answers</h2>
+        <p class="muted">Want to update how you answered the questions?</p>
+        <a href="/questions?edit=1" class="btn btn-ghost">Edit My Answers</a>
+      <% } %>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
